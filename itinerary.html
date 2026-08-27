@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo &amp; Osaka — 10-Day Itinerary (7 pax)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/json" id="trip-brief">
 {
   "brief_name": "Tokyo & Osaka — 10 Days / 9 Nights (Slow & Relaxed)",
@@ -47,12 +47,33 @@
 body {
   background: var(--sand);
   color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.65;
   font-size: 15px;
   -webkit-text-size-adjust: 100%;
   min-height: 100vh;
 }
+html[lang="zh-CN"] body {
+  font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Language toggle */
+[data-lang="zh"] { display: none; }
+html[lang="zh-CN"] [data-lang="en"] { display: none; }
+html[lang="zh-CN"] [data-lang="zh"] { display: block; }
+html[lang="zh-CN"] span[data-lang="zh"],
+html[lang="zh-CN"] div[data-lang="zh"],
+html[lang="zh-CN"] li[data-lang="zh"] { display: inline; }
+html[lang="zh-CN"] span[data-lang="en"],
+html[lang="zh-CN"] div[data-lang="en"],
+html[lang="zh-CN"] li[data-lang="en"] { display: none; }
+html:not([lang="zh-CN"]) [data-lang="en"] { display: block; }
+html:not([lang="zh-CN"]) span[data-lang="en"],
+html:not([lang="zh-CN"]) div[data-lang="en"],
+html:not([lang="zh-CN"]) li[data-lang="en"] { display: inline; }
+html:not([lang="zh-CN"]) span[data-lang="zh"],
+html:not([lang="zh-CN"]) div[data-lang="zh"],
+html:not([lang="zh-CN"]) li[data-lang="zh"] { display: none; }
 
 /* ===== HERO ===== */
 .hero {
@@ -88,7 +109,6 @@ body {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   margin-bottom: 16px;
 }
 .hero h1 {
@@ -110,6 +130,27 @@ body {
 .hero-tags {
   font-size: 13px;
   opacity: 0.7;
+}
+
+/* Language toggle button */
+.lang-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.lang-toggle:hover {
+  background: rgba(255,255,255,0.3);
 }
 
 /* ===== FLIGHTS BAR ===== */
@@ -166,7 +207,6 @@ body {
   font-weight: 700;
   font-size: 11px;
   letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 6px;
   display: flex;
@@ -195,7 +235,6 @@ body {
 .brief-header h2 {
   font-size: 11px;
   letter-spacing: 1.6px;
-  text-transform: uppercase;
   color: var(--gold);
   font-weight: 700;
 }
@@ -212,7 +251,6 @@ body {
 .brief-item-label {
   font-size: 10px;
   letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 2px;
@@ -240,7 +278,6 @@ body {
 .glance-header h2 {
   font-size: 11px;
   letter-spacing: 1.6px;
-  text-transform: uppercase;
   color: var(--muted);
   font-weight: 700;
 }
@@ -289,7 +326,6 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   padding: 3px 8px;
   border-radius: 6px;
 }
@@ -361,7 +397,6 @@ body {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
-  text-transform: uppercase;
   padding: 2px 8px;
   border-radius: 6px;
   margin-left: 8px;
@@ -376,7 +411,6 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   color: var(--rest);
   background: var(--rest-light);
   border: 1px solid rgba(107,142,35,0.2);
@@ -431,7 +465,6 @@ body {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 3px;
 }
@@ -536,6 +569,7 @@ body {
   }
   .day-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
   .glance { page-break-inside: avoid; }
+  .lang-toggle { display: none; }
 }
 </style>
 </head>
@@ -543,10 +577,26 @@ body {
 
 <!-- ===== HERO ===== -->
 <div class="hero">
-  <div class="hero-badge">✈️ 10 days · 9 nights</div>
-  <h1>Tokyo <span class="ampersand">&amp;</span> Osaka</h1>
-  <p class="hero-sub">Thu 24 Sep – Sat 3 Oct 2026 &nbsp;·&nbsp; 7 travelers</p>
-  <p class="hero-tags">Sightseeing · Food · Anime culture</p>
+  <button class="lang-toggle" onclick="toggleLang()">
+    <span data-lang="en">中文</span>
+    <span data-lang="zh">English</span>
+  </button>
+  <div class="hero-badge">
+    <span data-lang="en">✈️ 10 days · 9 nights</span>
+    <span data-lang="zh">✈️ 10天 · 9夜</span>
+  </div>
+  <h1>
+    <span data-lang="en">Tokyo <span class="ampersand">&amp;</span> Osaka</span>
+    <span data-lang="zh">东京 <span class="ampersand">&amp;</span> 大阪</span>
+  </h1>
+  <p class="hero-sub">
+    <span data-lang="en">Thu 24 Sep – Sat 3 Oct 2026 &nbsp;·&nbsp; 7 travelers</span>
+    <span data-lang="zh">2026年9月24日（周四）– 10月3日（周六） &nbsp;·&nbsp; 7人</span>
+  </p>
+  <p class="hero-tags">
+    <span data-lang="en">Sightseeing · Food · Anime culture</span>
+    <span data-lang="zh">观光 · 美食 · 动漫文化</span>
+  </p>
 </div>
 
 <!-- ===== FLIGHTS ===== -->
@@ -554,25 +604,28 @@ body {
   <div class="flight-row">
     <div class="flight-icon">🛬</div>
     <div>
-      <span class="flight-label">Fly in:</span>
-      <span class="flight-route">AirAsia X D7 532 — KUL 02:20 → KIX (Osaka) 09:50</span>
+      <span class="flight-label"><span data-lang="en">Fly in:</span><span data-lang="zh">去程航班：</span></span>
+      <span class="flight-route">AirAsia X D7 532 — KUL 02:20 → KIX <span data-lang="en">(Osaka)</span><span data-lang="zh">（大阪）</span> 09:50</span>
     </div>
   </div>
   <div class="flight-row">
     <div class="flight-icon">🛫</div>
     <div>
-      <span class="flight-label">Fly out:</span>
-      <span class="flight-route">AirAsia X D7 523 — HND (Tokyo) 23:50 → KUL 06:15 (+1)</span>
+      <span class="flight-label"><span data-lang="en">Fly out:</span><span data-lang="zh">回程航班：</span></span>
+      <span class="flight-route">AirAsia X D7 523 — HND <span data-lang="en">(Tokyo)</span><span data-lang="zh">（东京）</span> 23:50 → KUL 06:15 <span data-lang="en">(+1)</span><span data-lang="zh">（+1天）</span></span>
     </div>
   </div>
 </div>
 
 <!-- ===== BOOK AHEAD ===== -->
 <div class="bookhead">
-  <div class="bookhead-title">⏰ Book Ahead</div>
-  <b>Ghibli Museum tickets</b> — release the 10th of the prior month (locks in Day 8)<br>
+  <div class="bookhead-title">⏰ <span data-lang="en">Book Ahead</span><span data-lang="zh">提前预订</span></div>
+  <span data-lang="en"><b>Ghibli Museum tickets</b> — release the 10th of the prior month (locks in Day 8)<br>
   <b>Shinkansen reserved seats</b> — a few days ahead<br>
-  <b>Shibuya Sky &amp; teamLab</b> — only if you add them as optionals
+  <b>Shibuya Sky &amp; teamLab</b> — only if you add them as optionals</span>
+  <span data-lang="zh"><b>吉卜力美术馆门票</b> — 每月10号开售（锁定第8天行程）<br>
+  <b>新干线指定席</b> — 提前几天预订<br>
+  <b>涩谷Sky &amp; teamLab</b> — 仅在添加为可选项时需要</span>
 </div>
 
 <div class="content">
@@ -580,32 +633,32 @@ body {
 <!-- ===== TRIP BRIEF ===== -->
 <div class="brief">
   <div class="brief-header">
-    <h2>Trip Brief — Fixed Parameters</h2>
+    <h2><span data-lang="en">Trip Brief — Fixed Parameters</span><span data-lang="zh">行程概要 — 固定参数</span></h2>
   </div>
   <div class="brief-grid">
     <div class="brief-item">
-      <div class="brief-item-label">Destinations</div>
-      <div class="brief-item-value">Tokyo &amp; Osaka</div>
+      <div class="brief-item-label"><span data-lang="en">Destinations</span><span data-lang="zh">目的地</span></div>
+      <div class="brief-item-value"><span data-lang="en">Tokyo &amp; Osaka</span><span data-lang="zh">东京 &amp; 大阪</span></div>
     </div>
     <div class="brief-item">
-      <div class="brief-item-label">Depart From</div>
-      <div class="brief-item-value">Kuala Lumpur (KUL)</div>
+      <div class="brief-item-label"><span data-lang="en">Depart From</span><span data-lang="zh">出发地</span></div>
+      <div class="brief-item-value"><span data-lang="en">Kuala Lumpur (KUL)</span><span data-lang="zh">吉隆坡（KUL）</span></div>
     </div>
     <div class="brief-item">
-      <div class="brief-item-label">Schedule</div>
-      <div class="brief-item-value">Sep 2026 · 10D/9N</div>
+      <div class="brief-item-label"><span data-lang="en">Schedule</span><span data-lang="zh">行程时间</span></div>
+      <div class="brief-item-value"><span data-lang="en">Sep 2026 · 10D/9N</span><span data-lang="zh">2026年9月 · 10天9夜</span></div>
     </div>
     <div class="brief-item">
-      <div class="brief-item-label">Travelers</div>
-      <div class="brief-item-value">7 pax</div>
+      <div class="brief-item-label"><span data-lang="en">Travelers</span><span data-lang="zh">出行人数</span></div>
+      <div class="brief-item-value"><span data-lang="en">7 pax</span><span data-lang="zh">7人</span></div>
     </div>
     <div class="brief-item">
-      <div class="brief-item-label">Pace</div>
-      <div class="brief-item-value">Slow &amp; relaxed</div>
+      <div class="brief-item-label"><span data-lang="en">Pace</span><span data-lang="zh">节奏</span></div>
+      <div class="brief-item-value"><span data-lang="en">Slow &amp; relaxed</span><span data-lang="zh">慢节奏休闲</span></div>
     </div>
     <div class="brief-item">
-      <div class="brief-item-label">Interests</div>
-      <div class="brief-item-value">Sightseeing · Food · Anime</div>
+      <div class="brief-item-label"><span data-lang="en">Interests</span><span data-lang="zh">兴趣爱好</span></div>
+      <div class="brief-item-value"><span data-lang="en">Sightseeing · Food · Anime</span><span data-lang="zh">观光 · 美食 · 动漫</span></div>
     </div>
   </div>
 </div>
@@ -613,94 +666,94 @@ body {
 <!-- ===== AT A GLANCE ===== -->
 <div class="glance">
   <div class="glance-header">
-    <h2>🗓 At a Glance</h2>
+    <h2>🗓 <span data-lang="en">At a Glance</span><span data-lang="zh">行程一览</span></h2>
   </div>
   <ul class="glance-list">
     <li class="glance-row">
       <div class="glance-day osaka">1</div>
       <div class="glance-info">
-        <div class="glance-date">Thu 24 Sep</div>
-        <div class="glance-theme">Arrival &amp; settle in 🛋️</div>
+        <div class="glance-date"><span data-lang="en">Thu 24 Sep</span><span data-lang="zh">9月24日 周四</span></div>
+        <div class="glance-theme"><span data-lang="en">Arrival &amp; settle in 🛋️</span><span data-lang="zh">抵达 &amp; 安顿 🛋️</span></div>
       </div>
-      <div class="glance-city osaka">Osaka</div>
+      <div class="glance-city osaka"><span data-lang="en">Osaka</span><span data-lang="zh">大阪</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day osaka">2</div>
       <div class="glance-info">
-        <div class="glance-date">Fri 25 Sep</div>
-        <div class="glance-theme">Slow food day (Dotonbori + Kuromon)</div>
+        <div class="glance-date"><span data-lang="en">Fri 25 Sep</span><span data-lang="zh">9月25日 周五</span></div>
+        <div class="glance-theme"><span data-lang="en">Slow food day (Dotonbori + Kuromon)</span><span data-lang="zh">美食慢游日（道顿堀 + 黑门市场）</span></div>
       </div>
-      <div class="glance-city osaka">Osaka</div>
+      <div class="glance-city osaka"><span data-lang="en">Osaka</span><span data-lang="zh">大阪</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day osaka">3</div>
       <div class="glance-info">
-        <div class="glance-date">Sat 26 Sep</div>
-        <div class="glance-theme">Casual anime ~ Den Den Town</div>
+        <div class="glance-date"><span data-lang="en">Sat 26 Sep</span><span data-lang="zh">9月26日 周六</span></div>
+        <div class="glance-theme"><span data-lang="en">Casual anime ~ Den Den Town</span><span data-lang="zh">动漫随逛 ~ 日本桥电电城</span></div>
       </div>
-      <div class="glance-city osaka">Osaka</div>
+      <div class="glance-city osaka"><span data-lang="en">Osaka</span><span data-lang="zh">大阪</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day osaka">4</div>
       <div class="glance-info">
-        <div class="glance-date">Sun 27 Sep</div>
-        <div class="glance-theme">REST &amp; recover day 🛋️</div>
+        <div class="glance-date"><span data-lang="en">Sun 27 Sep</span><span data-lang="zh">9月27日 周日</span></div>
+        <div class="glance-theme"><span data-lang="en">REST &amp; recover day 🛋️</span><span data-lang="zh">休息 &amp; 恢复日 🛋️</span></div>
       </div>
-      <div class="glance-city osaka">Osaka</div>
+      <div class="glance-city osaka"><span data-lang="en">Osaka</span><span data-lang="zh">大阪</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">5</div>
       <div class="glance-info">
-        <div class="glance-date">Mon 28 Sep</div>
-        <div class="glance-theme">Move day + Asakusa</div>
+        <div class="glance-date"><span data-lang="en">Mon 28 Sep</span><span data-lang="zh">9月28日 周一</span></div>
+        <div class="glance-theme"><span data-lang="en">Move day + Asakusa</span><span data-lang="zh">转移日 + 浅草</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">6</div>
       <div class="glance-info">
-        <div class="glance-date">Tue 29 Sep</div>
-        <div class="glance-theme">Anime browsing ~ Akihabara (capped)</div>
+        <div class="glance-date"><span data-lang="en">Tue 29 Sep</span><span data-lang="zh">9月29日 周二</span></div>
+        <div class="glance-theme"><span data-lang="en">Anime browsing ~ Akihabara (capped)</span><span data-lang="zh">动漫随逛 ~ 秋叶原（限量）</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">7</div>
       <div class="glance-info">
-        <div class="glance-date">Wed 30 Sep</div>
-        <div class="glance-theme">Shibuya &amp; Harajuku (one zone)</div>
+        <div class="glance-date"><span data-lang="en">Wed 30 Sep</span><span data-lang="zh">9月30日 周三</span></div>
+        <div class="glance-theme"><span data-lang="en">Shibuya &amp; Harajuku (one zone)</span><span data-lang="zh">涩谷 &amp; 原宿（同一区域）</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">8</div>
       <div class="glance-info">
-        <div class="glance-date">Thu 1 Oct</div>
-        <div class="glance-theme">Ghibli + park (single focus)</div>
+        <div class="glance-date"><span data-lang="en">Thu 1 Oct</span><span data-lang="zh">10月1日 周四</span></div>
+        <div class="glance-theme"><span data-lang="en">Ghibli + park (single focus)</span><span data-lang="zh">吉卜力 + 公园（单一重点）</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">9</div>
       <div class="glance-info">
-        <div class="glance-date">Fri 2 Oct</div>
-        <div class="glance-theme">REST / flexible day 🛋️</div>
+        <div class="glance-date"><span data-lang="en">Fri 2 Oct</span><span data-lang="zh">10月2日 周五</span></div>
+        <div class="glance-theme"><span data-lang="en">REST / flexible day 🛋️</span><span data-lang="zh">休息 / 自由活动日 🛋️</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
     <li class="glance-row">
       <div class="glance-day tokyo">10</div>
       <div class="glance-info">
-        <div class="glance-date">Sat 3 Oct</div>
-        <div class="glance-theme">Departure ✈️</div>
+        <div class="glance-date"><span data-lang="en">Sat 3 Oct</span><span data-lang="zh">10月3日 周六</span></div>
+        <div class="glance-theme"><span data-lang="en">Departure ✈️</span><span data-lang="zh">离境 ✈️</span></div>
       </div>
-      <div class="glance-city tokyo">Tokyo</div>
+      <div class="glance-city tokyo"><span data-lang="en">Tokyo</span><span data-lang="zh">东京</span></div>
     </li>
   </ul>
 </div>
 
 <!-- ===== DAY CARDS ===== -->
-<h2 class="section-title">Day by Day</h2>
+<h2 class="section-title"><span data-lang="en">Day by Day</span><span data-lang="zh">逐日行程</span></h2>
 
 <div class="days-grid">
 
@@ -710,9 +763,12 @@ body {
     <div class="day-card-head">
       <div class="day-badge">1</div>
       <div class="day-card-title">
-        <div class="day-card-date">Thu 24 Sep <span class="day-card-city">Osaka</span></div>
-        <div class="day-card-theme">Arrival &amp; settle in</div>
-        <div class="day-card-rest-pill">🌿 Slow day</div>
+        <div class="day-card-date">
+          <span data-lang="en">Thu 24 Sep <span class="day-card-city">Osaka</span></span>
+          <span data-lang="zh">9月24日 周四 <span class="day-card-city">大阪</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Arrival &amp; settle in</span><span data-lang="zh">抵达 &amp; 安顿</span></div>
+        <div class="day-card-rest-pill">🌿 <span data-lang="en">Slow day</span><span data-lang="zh">慢节奏日</span></div>
       </div>
     </div>
   </div>
@@ -720,32 +776,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">😴 02:20 red-eye AirAsia X KUL→KIX, arrive 09:50. Nankai train to Namba ~50 min. Hotel early check-in / luggage drop.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">😴 02:20 red-eye AirAsia X KUL→KIX, arrive 09:50. Nankai train to Namba ~50 min. Hotel early check-in / luggage drop.</span><span data-lang="zh">😴 02:20 红眼航班亚航X KUL→KIX，09:50抵达。南海电铁到难波约50分钟。酒店提前入住 / 存放行李。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">NO AGENDA. Slow wander through Shinsaibashi arcade + Dotonbori by daylight; snack &amp; people-watch. Nap when tired.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">NO AGENDA. Slow wander through Shinsaibashi arcade + Dotonbori by daylight; snack &amp; people-watch. Nap when tired.</span><span data-lang="zh">无行程安排。白天在心斋桥商店街和道顿堀漫步；吃小吃、看人来人往。累了就回酒店休息。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Simple first dinner (ramen or izakaya). Early night to reset jet lag.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Simple first dinner (ramen or izakaya). Early night to reset jet lag.</span><span data-lang="zh">简单吃顿晚餐（拉面或居酒屋）。早点休息调整时差。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Ramen, konbini snacks</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Ramen, konbini snacks</span><span data-lang="zh">拉面、便利店零食</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Deliberately empty Day 1 — red-eye recovery only. Do not rush out to cover Osaka today.</div>
+    <div class="info-text"><span data-lang="en">Deliberately empty Day 1 — red-eye recovery only. Do not rush out to cover Osaka today.</span><span data-lang="zh">第一天刻意留空 — 仅用于恢复红眼航班的疲劳。今天不要急着出去逛大阪。</span></div>
   </div>
 </article>
 
@@ -755,8 +811,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">2</div>
       <div class="day-card-title">
-        <div class="day-card-date">Fri 25 Sep <span class="day-card-city">Osaka</span></div>
-        <div class="day-card-theme">Slow food day (Dotonbori + Kuromon)</div>
+        <div class="day-card-date">
+          <span data-lang="en">Fri 25 Sep <span class="day-card-city">Osaka</span></span>
+          <span data-lang="zh">9月25日 周五 <span class="day-card-city">大阪</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Slow food day (Dotonbori + Kuromon)</span><span data-lang="zh">美食慢游日（道顿堀 + 黑门市场）</span></div>
       </div>
     </div>
   </div>
@@ -764,32 +823,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">😴 Sleep in. Late-morning Kuromon Ichiba grazing (before the noon tour rush).</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">😴 Sleep in. Late-morning Kuromon Ichiba grazing (before the noon tour rush).</span><span data-lang="zh">😴 睡到自然醒。上午晚些时候去黑门市场慢慢逛吃（避开中午旅行团高峰）。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Dotonbori riverwalk, Glico photo, a long café stop. Rest back at the hotel.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Dotonbori riverwalk, Glico photo, a long café stop. Rest back at the hotel.</span><span data-lang="zh">道顿堀河畔漫步，拍格力高广告牌，找家咖啡店坐坐。回酒店休息。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Late, relaxed okonomiyaki / takoyaki dinner. Optional Umeda Sky sunset ONLY if feeling fresh.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Late, relaxed okonomiyaki / takoyaki dinner. Optional Umeda Sky sunset ONLY if feeling fresh.</span><span data-lang="zh">悠闲地吃一顿大阪烧 / 章鱼烧晚餐。如果精力好可以去梅田蓝天大厦看日落。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Kuromon sashimi &amp; wagyu skewers, takoyaki, okonomiyaki</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Kuromon sashimi &amp; wagyu skewers, takoyaki, okonomiyaki</span><span data-lang="zh">黑门市场刺身和和牛串、章鱼烧、大阪烧</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Food IS the activity today — slow grazing, no rushing between sights.</div>
+    <div class="info-text"><span data-lang="en">Food IS the activity today — slow grazing, no rushing between sights.</span><span data-lang="zh">今天的主要活动就是吃 — 慢慢品尝，不要赶着去景点。</span></div>
   </div>
 </article>
 
@@ -799,8 +858,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">3</div>
       <div class="day-card-title">
-        <div class="day-card-date">Sat 26 Sep <span class="day-card-city">Osaka</span></div>
-        <div class="day-card-theme">Casual anime ~ Den Den Town</div>
+        <div class="day-card-date">
+          <span data-lang="en">Sat 26 Sep <span class="day-card-city">Osaka</span></span>
+          <span data-lang="zh">9月26日 周六 <span class="day-card-city">大阪</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Casual anime ~ Den Den Town</span><span data-lang="zh">动漫随逛 ~ 日本桥电电城</span></div>
       </div>
     </div>
   </div>
@@ -808,32 +870,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">😴 Sleep in; ease into the morning.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">😴 Sleep in; ease into the morning.</span><span data-lang="zh">😴 睡到自然醒，慢慢开始新的一天。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">HALF-DAY max: Den Den Town / Nipponbashi (compact, near hotel) — Joshin, Surugaya, Mandarake. Browse at your own pace; skip what doesn't interest.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">HALF-DAY max: Den Den Town / Nipponbashi (compact, near hotel) — Joshin, Surugaya, Mandarake. Browse at your own pace; skip what doesn't interest.</span><span data-lang="zh">半天最多：日本桥电电城（小巧紧凑，离酒店近）— Joshin、Surugaya、Mandarake。按自己的节奏逛，不感兴趣的就跳过。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Optional relaxed Shinsekai kushikatsu dinner + Tsutenkaku view; otherwise stay in Namba.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Optional relaxed Shinsekai kushikatsu dinner + Tsutenkaku view; otherwise stay in Namba.</span><span data-lang="zh">可选：去新世界吃串炸 + 看通天阁；或者就留在难波。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Kushikatsu, street snacks</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Kushikatsu, street snacks</span><span data-lang="zh">串炸、街头小吃</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Osaka's anime district is small &amp; walkable — none of Akihabara's marathon. Go home when tired.</div>
+    <div class="info-text"><span data-lang="en">Osaka's anime district is small &amp; walkable — none of Akihabara's marathon. Go home when tired.</span><span data-lang="zh">大阪的动漫街区小巧好逛 — 不像秋叶原那样累人。累了就回家。</span></div>
   </div>
 </article>
 
@@ -843,9 +905,12 @@ body {
     <div class="day-card-head">
       <div class="day-badge">4</div>
       <div class="day-card-title">
-        <div class="day-card-date">Sun 27 Sep <span class="day-card-city">Osaka</span></div>
-        <div class="day-card-theme">REST &amp; recover day</div>
-        <div class="day-card-rest-pill">🌿 Slow day</div>
+        <div class="day-card-date">
+          <span data-lang="en">Sun 27 Sep <span class="day-card-city">Osaka</span></span>
+          <span data-lang="zh">9月27日 周日 <span class="day-card-city">大阪</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">REST &amp; recover day</span><span data-lang="zh">休息 &amp; 恢复日</span></div>
+        <div class="day-card-rest-pill">🌿 <span data-lang="en">Slow day</span><span data-lang="zh">慢节奏日</span></div>
       </div>
     </div>
   </div>
@@ -853,32 +918,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">🛋️ GENUINE OFF-DAY. Sleep in, onsen soak, depachika food hall, or simply nothing.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">🛋️ GENUINE OFF-DAY. Sleep in, onsen soak, depachika food hall, or simply nothing.</span><span data-lang="zh">🛋️ 真正的休息日。睡懒觉、泡温泉、逛百货地下美食街，或者什么都不做。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Optional pick-ONE light thing: Nara deer stroll (~35-min train) OR Osaka Aquarium Kaiyukan. Nothing is required.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Optional pick-ONE light thing: Nara deer stroll (~35-min train) OR Osaka Aquarium Kaiyukan. Nothing is required.</span><span data-lang="zh">可选一项轻松活动：奈良看小鹿（约35分钟电车）或大阪海游馆。没有任何必须做的事。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Early, easy dinner. Early night.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Early, easy dinner. Early night.</span><span data-lang="zh">早点吃顿轻松的晚餐。早点休息。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Anything / onsen / food hall</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Anything / onsen / food hall</span><span data-lang="zh">随意 / 温泉 / 美食街</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">The buffer day — flex for weather &amp; mood. 7 pax have zero obligation to sightsee.</div>
+    <div class="info-text"><span data-lang="en">The buffer day — flex for weather &amp; mood. 7 pax have zero obligation to sightsee.</span><span data-lang="zh">缓冲日 — 根据天气和心情灵活安排。7个人没有任何观光义务。</span></div>
   </div>
 </article>
 
@@ -888,8 +953,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">5</div>
       <div class="day-card-title">
-        <div class="day-card-date">Mon 28 Sep <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">Move day + Asakusa</div>
+        <div class="day-card-date">
+          <span data-lang="en">Mon 28 Sep <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">9月28日 周一 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Move day + Asakusa</span><span data-lang="zh">转移日 + 浅草</span></div>
       </div>
     </div>
   </div>
@@ -897,32 +965,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">Late-morning Shinkansen Shin-Osaka → Tokyo (~2.5h, relax in the seat; book seats ahead). Check in at Ueno/Asakusa.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">Late-morning Shinkansen Shin-Osaka → Tokyo (~2.5h, relax in the seat; book seats ahead). Check in at Ueno/Asakusa.</span><span data-lang="zh">上午晚些时候乘坐新干线新大阪→东京（约2.5小时，舒适座位；提前预订）。在上野/浅草办理入住。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Slow Asakusa: Senso-ji, Nakamise-dori, Sumida river walk. Rest as needed.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Slow Asakusa: Senso-ji, Nakamise-dori, Sumida river walk. Rest as needed.</span><span data-lang="zh">悠闲逛浅草：浅草寺、仲见世通、隅田川河畔散步。需要休息就休息。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Simple tempura / monjayaki dinner. Early night.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Simple tempura / monjayaki dinner. Early night.</span><span data-lang="zh">简单吃顿天妇罗 / 月见烧。早点休息。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Tempura (Daikokuya), monjayaki, ningyo-yaki</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Tempura (Daikokuya), monjayaki, ningyo-yaki</span><span data-lang="zh">天妇罗（大黑家）、月见烧、人形烧</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">The train IS the morning — keep afternoons light on a move day.</div>
+    <div class="info-text"><span data-lang="en">The train IS the morning — keep afternoons light on a move day.</span><span data-lang="zh">转移日的上午就是坐火车 — 下午安排轻松一些。</span></div>
   </div>
 </article>
 
@@ -932,8 +1000,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">6</div>
       <div class="day-card-title">
-        <div class="day-card-date">Tue 29 Sep <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">Anime browsing ~ Akihabara (capped)</div>
+        <div class="day-card-date">
+          <span data-lang="en">Tue 29 Sep <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">9月29日 周二 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Anime browsing ~ Akihabara (capped)</span><span data-lang="zh">动漫随逛 ~ 秋叶原（限量）</span></div>
       </div>
     </div>
   </div>
@@ -941,32 +1012,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">😴 Sleep in.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">😴 Sleep in.</span><span data-lang="zh">😴 睡到自然醒。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">HALF-DAY: Akihabara at a relaxed pace — Radio Kaikan, Mandarake, Super Potato, a gachapon/arcade stop. Cap it; leave when tired.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">HALF-DAY: Akihabara at a relaxed pace — Radio Kaikan, Mandarake, Super Potato, a gachapon/arcade stop. Cap it; leave when tired.</span><span data-lang="zh">半天：秋叶原轻松逛 — Radio Kaikan、Mandarake、Super Potato、扭蛋/游戏厅。适可而止，累了就走。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Casual izakaya dinner near hotel or in Akihabara. Early night.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Casual izakaya dinner near hotel or in Akihabara. Early night.</span><span data-lang="zh">在酒店附近或秋叶原随便吃顿居酒屋。早点休息。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Ramen, izakaya, gachapon snacks</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Ramen, izakaya, gachapon snacks</span><span data-lang="zh">拉面、居酒屋、扭蛋零食</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">No marathon, no maid-cafe sprint. Bid on things you love, skip the rest.</div>
+    <div class="info-text"><span data-lang="en">No marathon, no maid-cafe sprint. Bid on things you love, skip the rest.</span><span data-lang="zh">不要马拉松式购物，不要赶女仆咖啡厅。喜欢的东西就买，其他的就跳过。</span></div>
   </div>
 </article>
 
@@ -976,8 +1047,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">7</div>
       <div class="day-card-title">
-        <div class="day-card-date">Wed 30 Sep <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">Shibuya &amp; Harajuku (one zone)</div>
+        <div class="day-card-date">
+          <span data-lang="en">Wed 30 Sep <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">9月30日 周三 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Shibuya &amp; Harajuku (one zone)</span><span data-lang="zh">涩谷 &amp; 原宿（同一区域）</span></div>
       </div>
     </div>
   </div>
@@ -985,32 +1059,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">Meiji Jingu (peaceful) → Harajuku Takeshita-dori stroll + crepe.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">Meiji Jingu (peaceful) → Harajuku Takeshita-dori stroll + crepe.</span><span data-lang="zh">明治神宫（宁静）→ 原宿竹下通漫步 + 可丽饼。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Shibuya Scramble + Hachiko; PARCO 6F (Nintendo + Pokémon). Rest whenever you need.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Shibuya Scramble + Hachiko; PARCO 6F (Nintendo + Pokémon). Rest whenever you need.</span><span data-lang="zh">涩谷十字路口 + 忠犬八公像；PARCO 6楼（任天堂 + 宝可梦）。需要休息就休息。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Optional Shibuya Sky sunset (book ahead) or just a Shibuya dinner + night lights.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Optional Shibuya Sky sunset (book ahead) or just a Shibuya dinner + night lights.</span><span data-lang="zh">可选涩谷Sky日落（提前预订）或者就在涩谷吃晚餐看夜景。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Harajuku crepes, kaiten sushi, ramen</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Harajuku crepes, kaiten sushi, ramen</span><span data-lang="zh">原宿可丽饼、回转寿司、拉面</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Two spots, one walkable neighborhood — feels like one long stroll, not two outings.</div>
+    <div class="info-text"><span data-lang="en">Two spots, one walkable neighborhood — feels like one long stroll, not two outings.</span><span data-lang="zh">两个景点在同一个步行可达的街区 — 感觉像一次长散步，而不是两次出行。</span></div>
   </div>
 </article>
 
@@ -1020,8 +1094,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">8</div>
       <div class="day-card-title">
-        <div class="day-card-date">Thu 1 Oct <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">Ghibli + park (single focus)</div>
+        <div class="day-card-date">
+          <span data-lang="en">Thu 1 Oct <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">10月1日 周四 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Ghibli + park (single focus)</span><span data-lang="zh">吉卜力 + 公园（单一重点）</span></div>
       </div>
     </div>
   </div>
@@ -1029,32 +1106,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">JR to Mitaka; Ghibli Museum (pre-booked slot) — the one 'far' anime highlight.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">JR to Mitaka; Ghibli Museum (pre-booked slot) — the one 'far' anime highlight.</span><span data-lang="zh">JR到三鹰；吉卜力美术馆（预约时段）— 唯一的"远途"动漫景点。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Inokashira Park / Kichijoji — pond, cafés, easy pace. Optional light Nakano browse on the way back IF fresh.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Inokashira Park / Kichijoji — pond, cafés, easy pace. Optional light Nakano browse on the way back IF fresh.</span><span data-lang="zh">井之头公园 / 吉祥寺 — 池塘、咖啡店、轻松节奏。回程如果精力好可以顺便逛一下中野。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Easy dinner near hotel. Skip Shinjuku unless energy is high.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Easy dinner near hotel. Skip Shinjuku unless energy is high.</span><span data-lang="zh">在酒店附近轻松吃晚餐。除非精力充沛，否则不去新宿。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Kichijoji cafés, simple dinner</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Kichijoji cafés, simple dinner</span><span data-lang="zh">吉祥寺咖啡店、简单晚餐</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">One far thing + a park. Nothing else is mandatory today.</div>
+    <div class="info-text"><span data-lang="en">One far thing + a park. Nothing else is mandatory today.</span><span data-lang="zh">一个远途景点 + 一个公园。今天没有其他必做之事。</span></div>
   </div>
 </article>
 
@@ -1064,9 +1141,12 @@ body {
     <div class="day-card-head">
       <div class="day-badge">9</div>
       <div class="day-card-title">
-        <div class="day-card-date">Fri 2 Oct <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">REST / flexible day</div>
-        <div class="day-card-rest-pill">🌿 Slow day</div>
+        <div class="day-card-date">
+          <span data-lang="en">Fri 2 Oct <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">10月2日 周五 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">REST / flexible day</span><span data-lang="zh">休息 / 自由活动日</span></div>
+        <div class="day-card-rest-pill">🌿 <span data-lang="en">Slow day</span><span data-lang="zh">慢节奏日</span></div>
       </div>
     </div>
   </div>
@@ -1074,32 +1154,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">Optional Tsukiji Outer Market brunch (sushi, tamagoyaki).</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">Optional Tsukiji Outer Market brunch (sushi, tamagoyaki).</span><span data-lang="zh">可选筑地外市场早午餐（寿司、玉子烧）。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Optional: teamLab (pre-book) OR Tokyo Station Character Street + depachika shopping. Or just rest &amp; pack.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Optional: teamLab (pre-book) OR Tokyo Station Character Street + depachika shopping. Or just rest &amp; pack.</span><span data-lang="zh">可选：teamLab（提前预订）或东京站Character Street + 百货地下美食购物。或者就休息和打包行李。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">Pack. Easy dinner. Early-ish night before the red-eye.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">Pack. Easy dinner. Early-ish night before the red-eye.</span><span data-lang="zh">打包行李。轻松吃晚餐。红眼航班前早点休息。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Tsukiji sushi, depachika bento</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Tsukiji sushi, depachika bento</span><span data-lang="zh">筑地寿司、百货便当</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Second buffer day — do only what feels good; you've already seen plenty.</div>
+    <div class="info-text"><span data-lang="en">Second buffer day — do only what feels good; you've already seen plenty.</span><span data-lang="zh">第二个缓冲日 — 只做想做的事；你已经看了很多了。</span></div>
   </div>
 </article>
 
@@ -1109,8 +1189,11 @@ body {
     <div class="day-card-head">
       <div class="day-badge">10</div>
       <div class="day-card-title">
-        <div class="day-card-date">Sat 3 Oct <span class="day-card-city">Tokyo</span></div>
-        <div class="day-card-theme">Departure ✈️</div>
+        <div class="day-card-date">
+          <span data-lang="en">Sat 3 Oct <span class="day-card-city">Tokyo</span></span>
+          <span data-lang="zh">10月3日 周六 <span class="day-card-city">东京</span></span>
+        </div>
+        <div class="day-card-theme"><span data-lang="en">Departure ✈️</span><span data-lang="zh">离境 ✈️</span></div>
       </div>
     </div>
   </div>
@@ -1118,32 +1201,32 @@ body {
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌅 Morning</div>
-        <div class="timeline-text">Feather-light: coffee or a light Tsukiji bite near the hotel; final slow stroll.</div>
+        <div class="timeline-label">🌅 <span data-lang="en">Morning</span><span data-lang="zh">上午</span></div>
+        <div class="timeline-text"><span data-lang="en">Feather-light: coffee or a light Tsukiji bite near the hotel; final slow stroll.</span><span data-lang="zh">轻松随意：喝杯咖啡或在酒店附近吃个轻便的筑地小吃；最后一次悠闲散步。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌤 Afternoon</div>
-        <div class="timeline-text">Collect luggage; head to Haneda with big buffer.</div>
+        <div class="timeline-label">🌤 <span data-lang="en">Afternoon</span><span data-lang="zh">下午</span></div>
+        <div class="timeline-text"><span data-lang="en">Collect luggage; head to Haneda with big buffer.</span><span data-lang="zh">取行李；预留充足时间前往羽田机场。</span></div>
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div class="timeline-content">
-        <div class="timeline-label">🌙 Evening</div>
-        <div class="timeline-text">23:50 AirAsia X D7 523 HND→KUL, arrive KL Sun 06:15.</div>
+        <div class="timeline-label">🌙 <span data-lang="en">Evening</span><span data-lang="zh">晚上</span></div>
+        <div class="timeline-text"><span data-lang="en">23:50 AirAsia X D7 523 HND→KUL, arrive KL Sun 06:15.</span><span data-lang="zh">23:50 亚航X D7 523 HND→KUL，周日06:15抵达吉隆坡。</span></div>
       </div>
     </div>
   </div>
   <div class="info-row">
     <div class="info-icon">🍜</div>
-    <div class="info-text"><span class="info-label">Food:</span> Konbini / light sushi</div>
+    <div class="info-text"><span class="info-label"><span data-lang="en">Food:</span><span data-lang="zh">美食：</span></span><span data-lang="en">Konbini / light sushi</span><span data-lang="zh">便利店 / 简单寿司</span></div>
   </div>
   <div class="info-row">
     <div class="info-icon">💡</div>
-    <div class="info-text">Keep it easy — big buffer before the flight. Travel insurance covers any surprise.</div>
+    <div class="info-text"><span data-lang="en">Keep it easy — big buffer before the flight. Travel insurance covers any surprise.</span><span data-lang="zh">轻松就好 — 航班前预留充足时间。旅行保险覆盖任何意外情况。</span></div>
   </div>
 </article>
 
@@ -1151,8 +1234,31 @@ body {
 </div><!-- /content -->
 
 <div class="footer">
-  <div class="footer-note">📱 Print this page (Ctrl/Cmd-P) for a paper copy</div>
+  <div class="footer-note">
+    📱 <span data-lang="en">Print this page (Ctrl/Cmd-P) for a paper copy</span><span data-lang="zh">打印此页面（Ctrl/Cmd-P）获取纸质版</span>
+  </div>
 </div>
+
+<script>
+function toggleLang() {
+  const html = document.documentElement;
+  if (html.lang === 'en') {
+    html.lang = 'zh-CN';
+    localStorage.setItem('lang', 'zh-CN');
+  } else {
+    html.lang = 'en';
+    localStorage.setItem('lang', 'en');
+  }
+}
+
+// Restore saved language preference
+(function() {
+  const savedLang = localStorage.getItem('lang');
+  if (savedLang) {
+    document.documentElement.lang = savedLang;
+  }
+})();
+</script>
 
 </body>
 </html>
