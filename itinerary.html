@@ -328,10 +328,6 @@ body {
   background: linear-gradient(135deg, var(--tokyo-light) 0%, var(--cream) 100%);
   border-bottom: 2px solid rgba(26,82,118,0.1);
 }
-.day-card.rest .day-card-top {
-  background: linear-gradient(135deg, var(--rest-light) 0%, var(--cream) 100%);
-  border-bottom: 2px solid rgba(107,142,35,0.1);
-}
 .day-card-head {
   display: flex;
   align-items: flex-start;
@@ -352,7 +348,6 @@ body {
 }
 .day-card.osaka .day-badge { background: var(--osaka); }
 .day-card.tokyo .day-badge { background: var(--tokyo); }
-.day-card.rest .day-badge { background: var(--rest); }
 .day-card-title { flex: 1; min-width: 0; }
 .day-card-date {
   font-family: 'DM Serif Display', Georgia, serif;
@@ -423,7 +418,7 @@ body {
 }
 .day-card.osaka .timeline-dot { background: var(--osaka); opacity: 0.4; }
 .day-card.tokyo .timeline-dot { background: var(--tokyo); opacity: 0.4; }
-.day-card.rest .timeline-dot { background: var(--rest); opacity: 0.4; }
+
 .timeline-line {
   width: 1px;
   flex: 1;
@@ -442,7 +437,7 @@ body {
 }
 .day-card.osaka .timeline-label { color: var(--osaka); }
 .day-card.tokyo .timeline-label { color: var(--tokyo); }
-.day-card.rest .timeline-label { color: var(--rest); }
+
 .timeline-text {
   font-size: 14.5px;
   color: var(--ink-soft);
@@ -492,12 +487,19 @@ body {
   font-size: 12px;
 }
 
+/* ===== DAYS GRID ===== */
+.days-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 /* ===== DESKTOP WIDER ===== */
 @media (min-width: 640px) {
-  .hero { padding: 64px 32px 56px; }
-  .flights-bar { margin: -24px 32px 0; padding: 20px 24px; }
-  .bookhead { margin: 20px 32px 0; }
-  .content { padding: 0 32px 56px; }
+  .hero { padding: 64px 40px 56px; }
+  .flights-bar { margin: -24px 40px 0; padding: 20px 24px; }
+  .bookhead { margin: 20px 40px 0; }
+  .content { padding: 0 40px 56px; }
   .brief-grid { grid-template-columns: repeat(3, 1fr); }
   .brief-item { padding: 14px 20px; }
   .day-card { border-radius: 24px; }
@@ -508,15 +510,19 @@ body {
   .section-title { font-size: 26px; }
 }
 
+/* ===== LARGE SCREENS ===== */
+@media (min-width: 1024px) {
+  .hero { padding: 72px 0 64px; }
+  .hero-badge, .hero h1, .hero-sub, .hero-tags { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .flights-bar { margin: -28px auto 0; padding: 24px 28px; max-width: 720px; }
+  .bookhead { margin: 24px auto 0; max-width: 720px; }
+  .content { padding: 0 80px 64px; max-width: 880px; margin: 0 auto; }
+  .footer { margin: 8px auto 0; max-width: 880px; }
+}
+
 /* ===== DESKTOP LAYOUT ===== */
 @media (min-width: 900px) {
   .hero h1 { font-size: 48px; }
-  .days-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-  .day-card { margin-bottom: 0; }
 }
 
 /* ===== PRINT ===== */
