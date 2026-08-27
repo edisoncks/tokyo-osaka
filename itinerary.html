@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokyo &amp; Osaka — 10-Day Itinerary (7 pax)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/json" id="trip-brief">
 {
   "brief_name": "Tokyo & Osaka — 10 Days / 9 Nights (Slow & Relaxed)",
@@ -19,338 +21,1132 @@
 }
 </script>
 <style>
-:root{
-  --paper:#faf7f2; --card:#ffffff; --ink:#2b2721; --muted:#6b6358;
-  --accent:#8b0000; --osaka:#b3261e; --tokyo:#1f4e79; --line:#e6dfd4;
+:root {
+  --sand: #f8f5ef;
+  --sand-warm: #f3ece1;
+  --cream: #fffdf8;
+  --white: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4540;
+  --muted: #8a8279;
+  --mist: #d4cec4;
+  --osaka: #c0392b;
+  --osaka-light: #fdf2f1;
+  --osaka-glow: #e74c3c;
+  --tokyo: #1a5276;
+  --tokyo-light: #eaf2f8;
+  --tokyo-glow: #2980b9;
+  --gold: #b8860b;
+  --gold-light: #fdf6e3;
+  --rest: #6b8e23;
+  --rest-light: #f5f9ed;
+  --sakura: #f0b8c8;
+  --travel-gradient: linear-gradient(135deg, #c0392b 0%, #1a5276 100%);
 }
-*{box-sizing:border-box;}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans JP",sans-serif;
-  line-height:1.5;font-size:16px;-webkit-text-size-adjust:100%;}
-.wrap{max-width:880px;margin:0 auto;padding:24px 18px 48px;}
-
-/* header */
-header{margin-bottom:26px;}
-h1{margin:0 0 6px;font-size:26px;letter-spacing:.4px;}
-.sub{color:var(--muted);font-size:14px;margin:2px 0;}
-.flights{margin-top:12px;background:#1c1a17;color:#f5efe6;border-radius:10px;
-  padding:10px 14px;font-size:13.5px;}
-.flights b{color:#ffd966;}
-.book{margin-top:10px;background:#fff3d6;border:1px solid #e6cf8f;border-radius:10px;
-  padding:10px 14px;font-size:13.5px;color:#5c4a15;}
-.book b{color:#8a6d1d;}
-
-/* trip brief (fixed owner-defined parameters) */
-.brief{border:1px solid var(--line);border-left:5px solid #8a6d1d;background:#fffdf4;
-  border-radius:12px;padding:14px 18px;margin:0 0 26px;}
-.brief h2{margin:0 0 10px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d1d;}
-.brief ul{list-style:none;margin:0;padding:0;display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 26px;font-size:13.5px;}
-.brief li{padding-left:14px;position:relative;}
-.brief li::before{content:"\25C6";position:absolute;left:0;color:#c2a24b;font-size:8px;top:4px;}
-.brief li b{color:#5c4a15;}
-
-/* glance table */
-.glance{border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  background:var(--card);margin:18px 0 26px;}
-.glance h2{margin:0;padding:10px 14px;font-size:12px;letter-spacing:1.4px;
-  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);}
-table{width:100%;border-collapse:collapse;font-size:13.5px;}
-th{text-align:left;color:var(--muted);font-weight:600;padding:6px 14px;
-  border-bottom:1px solid var(--line);letter-spacing:.6px;}
-td{padding:7px 14px;border-bottom:1px solid var(--line);}
-tr:last-child td{border-bottom:none;}
-td.dayno{font-weight:700;color:var(--accent);width:44px;}
-td.city{width:90px;font-weight:600;}
-span.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;}
-
-/* day cards */
-.day{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:18px 20px 14px;margin:0 0 20px;box-shadow:0 1px 2px rgba(43,39,33,.05);
-  border-left:5px solid var(--osaka);}
-.day.tokyo{border-left-color:var(--tokyo);}
-.day.rest{border-left-color:#a7832f;background:linear-gradient(180deg,#fffdf6,var(--card));}
-.dayhead{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
-.badge{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--accent);
-  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;}
-.day.rest .badge{background:#c2a24b;}
-.date{font-weight:700;font-size:15.5px;}
-.cit{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;}
-.theme{font-size:14px;color:var(--muted);margin-top:2px;}
-.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  background:#a7832f;color:#fff;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:2px;}
-
-.blocks{margin-top:6px;}
-.block{display:flex;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px;}
-.block:first-child{border-top:none;}
-.label{flex:0 0 110px;font-weight:700;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);padding-top:3px;white-space:nowrap;}
-.day.tokyo .label{color:var(--tokyo);}
-.block p{margin:0;flex:1;}
-.hl{display:flex;gap:12px;padding:6px 0;font-size:13.5px;color:var(--muted);}
-.hl .label{color:var(--muted);}
-.hl p{margin:0;flex:1;}
-
-footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:12.5px;}
-
-@media print{
-  @page{size:A4 portrait;margin:11mm;}
-  body{background:#fff;}
-  .wrap{max-width:none;padding:0;}
-  .day{box-shadow:none;page-break-inside:avoid;margin-bottom:14px;padding:13px 15px 9px;}
-  .glance{page-break-inside:avoid;}
-  .block{font-size:12.5pt;}
-  h1{font-size:20pt;}
-  .flights{background:#1c1a17 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .badge,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
 }
-@media (max-width:560px){
-  .wrap{padding:16px 14px 40px;}
-  h1{font-size:23px;}
-  .sub{font-size:13.5px;}
-  .flights,.book{font-size:13px;line-height:1.55;}
-  .brief{padding:12px 14px;margin:0 0 18px;}
-  .brief ul{grid-template-columns:1fr;gap:5px;}
-  /* glance table -> compact scan list */
-  .glance h2{padding:9px 12px;}
-  .glance tr:first-child{display:none;}
-  .glance tr{display:flex;align-items:baseline;gap:8px;padding:8px 12px;}
-  .glance td{padding:0;border-bottom:none;font-size:12.5px;}
-  .glance td.dayno{flex:0 0 26px;width:auto;}
-  .glance td:nth-child(2){flex:0 0 auto;}
-  .glance td.city{flex:0 0 60px;width:auto;font-size:11.5px;}
-  .glance td:last-child{flex:1 1 auto;min-width:0;}
-  /* day cards */
-  .day{padding:16px 16px 12px;margin-bottom:18px;border-radius:12px;}
-  .dayhead{gap:12px;}
-  .badge{width:40px;height:40px;font-size:16px;}
-  .date{font-size:15px;}
-  .theme{font-size:13.5px;}
-  .label{flex-basis:98px;font-size:10.5px;}
-  .block{font-size:14.5px;gap:10px;}
-  .hl{font-size:13.5px;gap:10px;}
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--travel-gradient);
+  color: #fff;
+  padding: 48px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60%; left: -30%; width: 160%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--osaka-glow), var(--sakura), var(--tokyo-glow));
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero h1 .ampersand {
+  font-style: italic;
+  opacity: 0.7;
+}
+.hero-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+.hero-tags {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ===== FLIGHTS BAR ===== */
+.flights-bar {
+  margin: -20px 16px 0;
+  position: relative;
+  z-index: 2;
+  background: #1c1a17;
+  color: #f5efe6;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.flight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.flight-row + .flight-row { margin-top: 8px; }
+.flight-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: rgba(255,217,102,0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.flight-label {
+  font-weight: 700;
+  color: #ffd966;
+}
+.flight-route {
+  color: #c4bfb5;
+}
+
+/* ===== BOOK-HEAD ===== */
+.bookhead {
+  margin: 16px 16px 0;
+  background: var(--gold-light);
+  border: 1px solid #e6cf8f;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #5c4a15;
+  line-height: 1.6;
+}
+.bookhead b { color: #8a6d1d; }
+.bookhead-title {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== CONTENT WRAPPER ===== */
+.content {
+  padding: 0 16px 48px;
+}
+
+/* ===== TRIP BRIEF ===== */
+.brief {
+  margin: 24px 0;
+  background: var(--cream);
+  border: 1px solid var(--mist);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.brief-header {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--cream) 100%);
+  border-bottom: 1px solid var(--mist);
+}
+.brief-header h2 {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+.brief-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--mist);
+}
+.brief-item {
+  background: var(--cream);
+  padding: 12px 18px;
+}
+.brief-item-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.brief-item-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ===== GLANCE ===== */
+.glance {
+  margin: 0 0 28px;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.glance-header {
+  padding: 14px 18px;
+  background: var(--sand-warm);
+  border-bottom: 1px solid var(--mist);
+}
+.glance-header h2 {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.glance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.glance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--sand-warm);
+  transition: background 0.15s;
+}
+.glance-row:last-child { border-bottom: none; }
+.glance-row:active { background: var(--sand-warm); }
+.glance-day {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+}
+.glance-day.osaka { background: var(--osaka); }
+.glance-day.tokyo { background: var(--tokyo); }
+.glance-info { flex: 1; min-width: 0; }
+.glance-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.glance-theme {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.glance-city {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.glance-city.osaka { color: var(--osaka); background: var(--osaka-light); }
+.glance-city.tokyo { color: var(--tokyo); background: var(--tokyo-light); }
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 32px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--mist);
+}
+
+/* ===== DAY CARDS ===== */
+.day-card {
+  background: var(--white);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid var(--mist);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.day-card-top {
+  padding: 20px 20px 16px;
+  position: relative;
+}
+.day-card.osaka .day-card-top {
+  background: linear-gradient(135deg, var(--osaka-light) 0%, var(--cream) 100%);
+  border-bottom: 2px solid rgba(192,57,43,0.1);
+}
+.day-card.tokyo .day-card-top {
+  background: linear-gradient(135deg, var(--tokyo-light) 0%, var(--cream) 100%);
+  border-bottom: 2px solid rgba(26,82,118,0.1);
+}
+.day-card.rest .day-card-top {
+  background: linear-gradient(135deg, var(--rest-light) 0%, var(--cream) 100%);
+  border-bottom: 2px solid rgba(107,142,35,0.1);
+}
+.day-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.day-badge {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.day-card.osaka .day-badge { background: var(--osaka); }
+.day-card.tokyo .day-badge { background: var(--tokyo); }
+.day-card.rest .day-badge { background: var(--rest); }
+.day-card-title { flex: 1; min-width: 0; }
+.day-card-date {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.day-card-city {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.day-card.osaka .day-card-city { color: var(--osaka); background: rgba(192,57,43,0.1); }
+.day-card.tokyo .day-card-city { color: var(--tokyo); background: rgba(26,82,118,0.1); }
+.day-card-rest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--rest);
+  background: var(--rest-light);
+  border: 1px solid rgba(107,142,35,0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+.day-card-theme {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  padding: 4px 20px 20px;
+}
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--mist);
+  position: relative;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-dot-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  padding-top: 3px;
+}
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mist);
+}
+.day-card.osaka .timeline-dot { background: var(--osaka); opacity: 0.4; }
+.day-card.tokyo .timeline-dot { background: var(--tokyo); opacity: 0.4; }
+.day-card.rest .timeline-dot { background: var(--rest); opacity: 0.4; }
+.timeline-line {
+  width: 1px;
+  flex: 1;
+  background: var(--mist);
+  margin-top: 4px;
+}
+.timeline-item:last-child .timeline-line { display: none; }
+.timeline-content { flex: 1; min-width: 0; }
+.timeline-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.day-card.osaka .timeline-label { color: var(--osaka); }
+.day-card.tokyo .timeline-label { color: var(--tokyo); }
+.day-card.rest .timeline-label { color: var(--rest); }
+.timeline-text {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ===== INFO RIBBONS ===== */
+.info-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--sand-warm);
+  font-size: 13px;
+  color: var(--muted);
+  align-items: flex-start;
+}
+.info-row + .info-row { border-top: 1px solid var(--mist); }
+.info-icon {
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+  padding-top: 1px;
+}
+.info-label {
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-right: 4px;
+}
+.info-text { flex: 1; }
+
+/* ===== FOOTER ===== */
+.footer {
+  margin: 8px 16px 0;
+  padding: 20px 0;
+  text-align: center;
+  border-top: 1px solid var(--mist);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sand-warm);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+}
+
+/* ===== DESKTOP WIDER ===== */
+@media (min-width: 640px) {
+  .hero { padding: 64px 32px 56px; }
+  .flights-bar { margin: -24px 32px 0; padding: 20px 24px; }
+  .bookhead { margin: 20px 32px 0; }
+  .content { padding: 0 32px 56px; }
+  .brief-grid { grid-template-columns: repeat(3, 1fr); }
+  .brief-item { padding: 14px 20px; }
+  .day-card { border-radius: 24px; }
+  .day-card-top { padding: 24px 24px 20px; }
+  .day-badge { width: 52px; height: 52px; font-size: 22px; border-radius: 18px; }
+  .day-card-date { font-size: 22px; }
+  .timeline { padding: 4px 24px 24px; }
+  .section-title { font-size: 26px; }
+}
+
+/* ===== DESKTOP LAYOUT ===== */
+@media (min-width: 900px) {
+  .hero h1 { font-size: 48px; }
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .day-card { margin-bottom: 0; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body { background: #fff; }
+  .hero { background: var(--osaka) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 24px 16px; }
+  .flights-bar { margin: -12px 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .day-badge, .glance-day, .day-card-city, .day-card-rest-pill, .glance-city {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .day-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .glance { page-break-inside: avoid; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <h1>Tokyo &amp; Osaka — 10 Days / 9 Nights</h1>
-  <p class="sub">Thu 24 Sep – Sat 3 Oct 2026 &nbsp;·&nbsp; 7 pax &nbsp;·&nbsp; slow &amp; relaxed pace</p>
-  <p class="sub">Sightseeing · Food · Anime culture &nbsp;·&nbsp; KUL → Osaka (4 nights) → Shinkansen → Tokyo (5 nights) → KUL</p>
-  <p class="flights">✈️ <b>Fly in:</b> AirAsia X D7 532 — KUL 02:20 → KIX (Osaka) 09:50
-     &nbsp;&nbsp;•&nbsp;&nbsp; <b>Fly out:</b> AirAsia X D7 523 — HND (Tokyo) 23:50 → KUL 06:15 (+1)</p>
-  <p class="book">🕐 <b>Book ahead:</b> Ghibli Museum tickets (release the 10th of the prior month — locks in Day 8) ·
-     Shinkansen reserved seats (a few days ahead) · Shibuya Sky &amp; teamLab ONLY if you add them as optionals</p>
-</header>
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-badge">✈️ 10 days · 9 nights</div>
+  <h1>Tokyo <span class="ampersand">&amp;</span> Osaka</h1>
+  <p class="hero-sub">Thu 24 Sep – Sat 3 Oct 2026 &nbsp;·&nbsp; 7 travelers</p>
+  <p class="hero-tags">Sightseeing · Food · Anime culture</p>
+</div>
 
+<!-- ===== FLIGHTS ===== -->
+<div class="flights-bar">
+  <div class="flight-row">
+    <div class="flight-icon">🛬</div>
+    <div>
+      <span class="flight-label">Fly in:</span>
+      <span class="flight-route">AirAsia X D7 532 — KUL 02:20 → KIX (Osaka) 09:50</span>
+    </div>
+  </div>
+  <div class="flight-row">
+    <div class="flight-icon">🛫</div>
+    <div>
+      <span class="flight-label">Fly out:</span>
+      <span class="flight-route">AirAsia X D7 523 — HND (Tokyo) 23:50 → KUL 06:15 (+1)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOK AHEAD ===== -->
+<div class="bookhead">
+  <div class="bookhead-title">⏰ Book Ahead</div>
+  <b>Ghibli Museum tickets</b> — release the 10th of the prior month (locks in Day 8)<br>
+  <b>Shinkansen reserved seats</b> — a few days ahead<br>
+  <b>Shibuya Sky &amp; teamLab</b> — only if you add them as optionals
+</div>
+
+<div class="content">
+
+<!-- ===== TRIP BRIEF ===== -->
 <div class="brief">
-  <h2>Trip Brief — fixed owner-defined parameters</h2>
-  <ul>
-    <li><b>Destinations</b> — Tokyo &amp; Osaka</li>
-    <li><b>Depart from</b> — Kuala Lumpur (KUL), Malaysia</li>
-    <li><b>Schedule</b> — around September 2026 · 10 days / 9 nights</li>
-    <li><b>Participants</b> — 7 pax</li>
-    <li><b>Pace</b> — slow &amp; relaxed</li>
-    <li><b>Interests</b> — sightseeing · food · anime culture</li>
+  <div class="brief-header">
+    <h2>Trip Brief — Fixed Parameters</h2>
+  </div>
+  <div class="brief-grid">
+    <div class="brief-item">
+      <div class="brief-item-label">Destinations</div>
+      <div class="brief-item-value">Tokyo &amp; Osaka</div>
+    </div>
+    <div class="brief-item">
+      <div class="brief-item-label">Depart From</div>
+      <div class="brief-item-value">Kuala Lumpur (KUL)</div>
+    </div>
+    <div class="brief-item">
+      <div class="brief-item-label">Schedule</div>
+      <div class="brief-item-value">Sep 2026 · 10D/9N</div>
+    </div>
+    <div class="brief-item">
+      <div class="brief-item-label">Travelers</div>
+      <div class="brief-item-value">7 pax</div>
+    </div>
+    <div class="brief-item">
+      <div class="brief-item-label">Pace</div>
+      <div class="brief-item-value">Slow &amp; relaxed</div>
+    </div>
+    <div class="brief-item">
+      <div class="brief-item-label">Interests</div>
+      <div class="brief-item-value">Sightseeing · Food · Anime</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AT A GLANCE ===== -->
+<div class="glance">
+  <div class="glance-header">
+    <h2>🗓 At a Glance</h2>
+  </div>
+  <ul class="glance-list">
+    <li class="glance-row">
+      <div class="glance-day osaka">1</div>
+      <div class="glance-info">
+        <div class="glance-date">Thu 24 Sep</div>
+        <div class="glance-theme">Arrival &amp; settle in 🛋️</div>
+      </div>
+      <div class="glance-city osaka">Osaka</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day osaka">2</div>
+      <div class="glance-info">
+        <div class="glance-date">Fri 25 Sep</div>
+        <div class="glance-theme">Slow food day (Dotonbori + Kuromon)</div>
+      </div>
+      <div class="glance-city osaka">Osaka</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day osaka">3</div>
+      <div class="glance-info">
+        <div class="glance-date">Sat 26 Sep</div>
+        <div class="glance-theme">Casual anime ~ Den Den Town</div>
+      </div>
+      <div class="glance-city osaka">Osaka</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day osaka">4</div>
+      <div class="glance-info">
+        <div class="glance-date">Sun 27 Sep</div>
+        <div class="glance-theme">REST &amp; recover day 🛋️</div>
+      </div>
+      <div class="glance-city osaka">Osaka</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">5</div>
+      <div class="glance-info">
+        <div class="glance-date">Mon 28 Sep</div>
+        <div class="glance-theme">Move day + Asakusa</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">6</div>
+      <div class="glance-info">
+        <div class="glance-date">Tue 29 Sep</div>
+        <div class="glance-theme">Anime browsing ~ Akihabara (capped)</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">7</div>
+      <div class="glance-info">
+        <div class="glance-date">Wed 30 Sep</div>
+        <div class="glance-theme">Shibuya &amp; Harajuku (one zone)</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">8</div>
+      <div class="glance-info">
+        <div class="glance-date">Thu 1 Oct</div>
+        <div class="glance-theme">Ghibli + park (single focus)</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">9</div>
+      <div class="glance-info">
+        <div class="glance-date">Fri 2 Oct</div>
+        <div class="glance-theme">REST / flexible day 🛋️</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
+    <li class="glance-row">
+      <div class="glance-day tokyo">10</div>
+      <div class="glance-info">
+        <div class="glance-date">Sat 3 Oct</div>
+        <div class="glance-theme">Departure ✈️</div>
+      </div>
+      <div class="glance-city tokyo">Tokyo</div>
+    </li>
   </ul>
 </div>
 
-<section class="glance">
-  <h2>At a glance</h2>
-  <table>
-    <tr><th>Day</th><th>Date</th><th>City</th><th>Theme</th></tr>
-    <tr class=''><td class='dayno'>1</td><td>Thu 24 Sep</td><td class='city'><span class='dot' style='background:#b3261e'></span>Osaka</td><td>Arrival &amp; settle in 🛋️</td></tr>
-<tr class=''><td class='dayno'>2</td><td>Fri 25 Sep</td><td class='city'><span class='dot' style='background:#b3261e'></span>Osaka</td><td>Slow food day (Dotonbori + Kuromon)</td></tr>
-<tr class=''><td class='dayno'>3</td><td>Sat 26 Sep</td><td class='city'><span class='dot' style='background:#b3261e'></span>Osaka</td><td>Casual anime ~ Den Den Town</td></tr>
-<tr class=''><td class='dayno'>4</td><td>Sun 27 Sep</td><td class='city'><span class='dot' style='background:#b3261e'></span>Osaka</td><td>REST &amp; recover day 🛋️</td></tr>
-<tr class='tokyo'><td class='dayno'>5</td><td>Mon 28 Sep</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>Move day + Asakusa</td></tr>
-<tr class='tokyo'><td class='dayno'>6</td><td>Tue 29 Sep</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>Anime browsing ~ Akihabara (capped)</td></tr>
-<tr class='tokyo'><td class='dayno'>7</td><td>Wed 30 Sep</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>Shibuya &amp; Harajuku (one zone)</td></tr>
-<tr class='tokyo'><td class='dayno'>8</td><td>Thu 1 Oct</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>Ghibli + park (single focus)</td></tr>
-<tr class='tokyo'><td class='dayno'>9</td><td>Fri 2 Oct</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>REST / flexible day 🛋️</td></tr>
-<tr class='tokyo'><td class='dayno'>10</td><td>Sat 3 Oct</td><td class='city'><span class='dot' style='background:#1f4e79'></span>Tokyo</td><td>Departure</td></tr>
-  </table>
-</section>
+<!-- ===== DAY CARDS ===== -->
+<h2 class="section-title">Day by Day</h2>
 
-<section class="days">
+<div class="days-grid">
 
-<article class="day  rest">
-  <div class="dayhead">
-    <div class="badge">1</div>
-    <div>
-      <div class="date">Thu 24 Sep <span class="cit">Osaka</span><span class="pill">Slow day 🌿</span></div>
-      <div class="theme">Arrival &amp; settle in</div>
+<!-- DAY 1 -->
+<article class="day-card osaka rest">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">1</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Thu 24 Sep <span class="day-card-city">Osaka</span></div>
+        <div class="day-card-theme">Arrival &amp; settle in</div>
+        <div class="day-card-rest-pill">🌿 Slow day</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>😴 02:20 red-eye AirAsia X KUL→KIX, arrive 09:50. Nankai train to Namba ~50 min. Hotel early check-in / luggage drop.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>NO AGENDA. Slow wander through Shinsaibashi arcade + Dotonbori by daylight; snack &amp; people-watch. Nap when tired.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Simple first dinner (ramen or izakaya). Early night to reset jet lag.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Ramen, konbini snacks</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Deliberately empty Day 1 — red-eye recovery only. Do not rush out to cover Osaka today.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">😴 02:20 red-eye AirAsia X KUL→KIX, arrive 09:50. Nankai train to Namba ~50 min. Hotel early check-in / luggage drop.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">NO AGENDA. Slow wander through Shinsaibashi arcade + Dotonbori by daylight; snack &amp; people-watch. Nap when tired.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Simple first dinner (ramen or izakaya). Early night to reset jet lag.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Ramen, konbini snacks</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Deliberately empty Day 1 — red-eye recovery only. Do not rush out to cover Osaka today.</div>
   </div>
 </article>
 
-<article class="day ">
-  <div class="dayhead">
-    <div class="badge">2</div>
-    <div>
-      <div class="date">Fri 25 Sep <span class="cit">Osaka</span></div>
-      <div class="theme">Slow food day (Dotonbori + Kuromon)</div>
+<!-- DAY 2 -->
+<article class="day-card osaka">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">2</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Fri 25 Sep <span class="day-card-city">Osaka</span></div>
+        <div class="day-card-theme">Slow food day (Dotonbori + Kuromon)</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>😴 Sleep in. Late-morning Kuromon Ichiba grazing (before the noon tour rush).</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Dotonbori riverwalk, Glico photo, a long café stop. Rest back at the hotel.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Late, relaxed okonomiyaki / takoyaki dinner. Optional Umeda Sky sunset ONLY if feeling fresh.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Kuromon sashimi &amp; wagyu skewers, takoyaki, okonomiyaki</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Food IS the activity today — slow grazing, no rushing between sights.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">😴 Sleep in. Late-morning Kuromon Ichiba grazing (before the noon tour rush).</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Dotonbori riverwalk, Glico photo, a long café stop. Rest back at the hotel.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Late, relaxed okonomiyaki / takoyaki dinner. Optional Umeda Sky sunset ONLY if feeling fresh.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Kuromon sashimi &amp; wagyu skewers, takoyaki, okonomiyaki</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Food IS the activity today — slow grazing, no rushing between sights.</div>
   </div>
 </article>
 
-<article class="day ">
-  <div class="dayhead">
-    <div class="badge">3</div>
-    <div>
-      <div class="date">Sat 26 Sep <span class="cit">Osaka</span></div>
-      <div class="theme">Casual anime ~ Den Den Town</div>
+<!-- DAY 3 -->
+<article class="day-card osaka">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">3</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Sat 26 Sep <span class="day-card-city">Osaka</span></div>
+        <div class="day-card-theme">Casual anime ~ Den Den Town</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>😴 Sleep in; ease into the morning.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>HALF-DAY max: Den Den Town / Nipponbashi (compact, near hotel) — Joshin, Surugaya, Mandarake. Browse at your own pace; skip what doesn't interest.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Optional relaxed Shinsekai kushikatsu dinner + Tsutenkaku view; otherwise stay in Namba.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Kushikatsu, street snacks</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Osaka's anime district is small &amp; walkable — none of Akihabara's marathon. Go home when tired.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">😴 Sleep in; ease into the morning.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">HALF-DAY max: Den Den Town / Nipponbashi (compact, near hotel) — Joshin, Surugaya, Mandarake. Browse at your own pace; skip what doesn't interest.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Optional relaxed Shinsekai kushikatsu dinner + Tsutenkaku view; otherwise stay in Namba.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Kushikatsu, street snacks</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Osaka's anime district is small &amp; walkable — none of Akihabara's marathon. Go home when tired.</div>
   </div>
 </article>
 
-<article class="day  rest">
-  <div class="dayhead">
-    <div class="badge">4</div>
-    <div>
-      <div class="date">Sun 27 Sep <span class="cit">Osaka</span><span class="pill">Slow day 🌿</span></div>
-      <div class="theme">REST &amp; recover day</div>
+<!-- DAY 4 -->
+<article class="day-card osaka rest">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">4</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Sun 27 Sep <span class="day-card-city">Osaka</span></div>
+        <div class="day-card-theme">REST &amp; recover day</div>
+        <div class="day-card-rest-pill">🌿 Slow day</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>🛋️ GENUINE OFF-DAY. Sleep in, onsen soak, depachika food hall, or simply nothing.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Optional pick-ONE light thing: Nara deer stroll (~35-min train) OR Osaka Aquarium Kaiyukan. Nothing is required.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Early, easy dinner. Early night.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Anything / onsen / food hall</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>The buffer day — flex for weather &amp; mood. 7 pax have zero obligation to sightsee.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">🛋️ GENUINE OFF-DAY. Sleep in, onsen soak, depachika food hall, or simply nothing.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Optional pick-ONE light thing: Nara deer stroll (~35-min train) OR Osaka Aquarium Kaiyukan. Nothing is required.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Early, easy dinner. Early night.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Anything / onsen / food hall</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">The buffer day — flex for weather &amp; mood. 7 pax have zero obligation to sightsee.</div>
   </div>
 </article>
 
-<article class="day tokyo">
-  <div class="dayhead">
-    <div class="badge">5</div>
-    <div>
-      <div class="date">Mon 28 Sep <span class="cit">Tokyo</span></div>
-      <div class="theme">Move day + Asakusa</div>
+<!-- DAY 5 -->
+<article class="day-card tokyo">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">5</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Mon 28 Sep <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">Move day + Asakusa</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>Late-morning Shinkansen Shin-Osaka → Tokyo (~2.5h, relax in the seat; book seats ahead). Check in at Ueno/Asakusa.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Slow Asakusa: Senso-ji, Nakamise-dori, Sumida river walk. Rest as needed.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Simple tempura / monjayaki dinner. Early night.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Tempura (Daikokuya), monjayaki, ningyo-yaki</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>The train IS the morning — keep afternoons light on a move day.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">Late-morning Shinkansen Shin-Osaka → Tokyo (~2.5h, relax in the seat; book seats ahead). Check in at Ueno/Asakusa.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Slow Asakusa: Senso-ji, Nakamise-dori, Sumida river walk. Rest as needed.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Simple tempura / monjayaki dinner. Early night.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Tempura (Daikokuya), monjayaki, ningyo-yaki</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">The train IS the morning — keep afternoons light on a move day.</div>
   </div>
 </article>
 
-<article class="day tokyo">
-  <div class="dayhead">
-    <div class="badge">6</div>
-    <div>
-      <div class="date">Tue 29 Sep <span class="cit">Tokyo</span></div>
-      <div class="theme">Anime browsing ~ Akihabara (capped)</div>
+<!-- DAY 6 -->
+<article class="day-card tokyo">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">6</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Tue 29 Sep <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">Anime browsing ~ Akihabara (capped)</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>😴 Sleep in.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>HALF-DAY: Akihabara at a relaxed pace — Radio Kaikan, Mandarake, Super Potato, a gachapon/arcade stop. Cap it; leave when tired.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Casual izakaya dinner near hotel or in Akihabara. Early night.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Ramen, izakaya, gachapon snacks</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>No marathon, no maid-cafe sprint. Bid on things you love, skip the rest.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">😴 Sleep in.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">HALF-DAY: Akihabara at a relaxed pace — Radio Kaikan, Mandarake, Super Potato, a gachapon/arcade stop. Cap it; leave when tired.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Casual izakaya dinner near hotel or in Akihabara. Early night.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Ramen, izakaya, gachapon snacks</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">No marathon, no maid-cafe sprint. Bid on things you love, skip the rest.</div>
   </div>
 </article>
 
-<article class="day tokyo">
-  <div class="dayhead">
-    <div class="badge">7</div>
-    <div>
-      <div class="date">Wed 30 Sep <span class="cit">Tokyo</span></div>
-      <div class="theme">Shibuya &amp; Harajuku (one zone)</div>
+<!-- DAY 7 -->
+<article class="day-card tokyo">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">7</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Wed 30 Sep <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">Shibuya &amp; Harajuku (one zone)</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>Meiji Jingu (peaceful) → Harajuku Takeshita-dori stroll + crepe.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Shibuya Scramble + Hachiko; PARCO 6F (Nintendo + Pokémon). Rest whenever you need.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Optional Shibuya Sky sunset (book ahead) or just a Shibuya dinner + night lights.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Harajuku crepes, kaiten sushi, ramen</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Two spots, one walkable neighborhood — feels like one long stroll, not two outings.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">Meiji Jingu (peaceful) → Harajuku Takeshita-dori stroll + crepe.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Shibuya Scramble + Hachiko; PARCO 6F (Nintendo + Pokémon). Rest whenever you need.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Optional Shibuya Sky sunset (book ahead) or just a Shibuya dinner + night lights.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Harajuku crepes, kaiten sushi, ramen</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Two spots, one walkable neighborhood — feels like one long stroll, not two outings.</div>
   </div>
 </article>
 
-<article class="day tokyo">
-  <div class="dayhead">
-    <div class="badge">8</div>
-    <div>
-      <div class="date">Thu 1 Oct <span class="cit">Tokyo</span></div>
-      <div class="theme">Ghibli + park (single focus)</div>
+<!-- DAY 8 -->
+<article class="day-card tokyo">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">8</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Thu 1 Oct <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">Ghibli + park (single focus)</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>JR to Mitaka; Ghibli Museum (pre-booked slot) — the one 'far' anime highlight.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Inokashira Park / Kichijoji — pond, cafés, easy pace. Optional light Nakano browse on the way back IF fresh.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Easy dinner near hotel. Skip Shinjuku unless energy is high.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Kichijoji cafés, simple dinner</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>One far thing + a park. Nothing else is mandatory today.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">JR to Mitaka; Ghibli Museum (pre-booked slot) — the one 'far' anime highlight.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Inokashira Park / Kichijoji — pond, cafés, easy pace. Optional light Nakano browse on the way back IF fresh.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Easy dinner near hotel. Skip Shinjuku unless energy is high.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Kichijoji cafés, simple dinner</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">One far thing + a park. Nothing else is mandatory today.</div>
   </div>
 </article>
 
-<article class="day tokyo rest">
-  <div class="dayhead">
-    <div class="badge">9</div>
-    <div>
-      <div class="date">Fri 2 Oct <span class="cit">Tokyo</span><span class="pill">Slow day 🌿</span></div>
-      <div class="theme">REST / flexible day</div>
+<!-- DAY 9 -->
+<article class="day-card tokyo rest">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">9</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Fri 2 Oct <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">REST / flexible day</div>
+        <div class="day-card-rest-pill">🌿 Slow day</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>Optional Tsukiji Outer Market brunch (sushi, tamagoyaki).</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Optional: teamLab (pre-book) OR Tokyo Station Character Street + depachika shopping. Or just rest &amp; pack.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>Pack. Easy dinner. Early-ish night before the red-eye.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Tsukiji sushi, depachika bento</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Second buffer day — do only what feels good; you've already seen plenty.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">Optional Tsukiji Outer Market brunch (sushi, tamagoyaki).</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Optional: teamLab (pre-book) OR Tokyo Station Character Street + depachika shopping. Or just rest &amp; pack.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">Pack. Easy dinner. Early-ish night before the red-eye.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Tsukiji sushi, depachika bento</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Second buffer day — do only what feels good; you've already seen plenty.</div>
   </div>
 </article>
 
-<article class="day tokyo">
-  <div class="dayhead">
-    <div class="badge">10</div>
-    <div>
-      <div class="date">Sat 3 Oct <span class="cit">Tokyo</span></div>
-      <div class="theme">Departure</div>
+<!-- DAY 10 -->
+<article class="day-card tokyo">
+  <div class="day-card-top">
+    <div class="day-card-head">
+      <div class="day-badge">10</div>
+      <div class="day-card-title">
+        <div class="day-card-date">Sat 3 Oct <span class="day-card-city">Tokyo</span></div>
+        <div class="day-card-theme">Departure ✈️</div>
+      </div>
     </div>
   </div>
-  <div class="blocks">
-    <div class="block"><span class="label">🌅 Morning</span><p>Feather-light: coffee or a light Tsukiji bite near the hotel; final slow stroll.</p></div>
-    <div class="block"><span class="label">🌤 Afternoon</span><p>Collect luggage; head to Haneda with big buffer.</p></div>
-    <div class="block"><span class="label">🌙 Evening</span><p>23:50 AirAsia X D7 523 HND→KUL, arrive KL Sun 06:15.</p></div>
-    <div class="hl"><span class="label">🍜 Food</span><p>Konbini / light sushi</p></div>
-    <div class="hl"><span class="label">💡 Note</span><p>Keep it easy — big buffer before the flight. Travel insurance covers any surprise.</p></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌅 Morning</div>
+        <div class="timeline-text">Feather-light: coffee or a light Tsukiji bite near the hotel; final slow stroll.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌤 Afternoon</div>
+        <div class="timeline-text">Collect luggage; head to Haneda with big buffer.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">🌙 Evening</div>
+        <div class="timeline-text">23:50 AirAsia X D7 523 HND→KUL, arrive KL Sun 06:15.</div>
+      </div>
+    </div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🍜</div>
+    <div class="info-text"><span class="info-label">Food:</span> Konbini / light sushi</div>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">Keep it easy — big buffer before the flight. Travel insurance covers any surprise.</div>
   </div>
 </article>
-</section>
 
-<footer>
-  Print this page (Ctrl/Cmd-P) to carry a paper copy.
-</footer>
+</div><!-- /days-grid -->
+</div><!-- /content -->
 
+<div class="footer">
+  <div class="footer-note">📱 Print this page (Ctrl/Cmd-P) for a paper copy</div>
 </div>
+
 </body>
 </html>
