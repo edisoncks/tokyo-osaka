@@ -1261,20 +1261,31 @@ html:not([lang="zh-CN"]) li[data-lang="zh"] { display: none; }
 </div>
 
 <script>
+// localStorage is unavailable in some contexts (sandboxed frames, file://, private
+// mode), where it throws. Every access is guarded so the toggle still works there;
+// only the remembered preference is lost.
+function storeLang(value) {
+  try { localStorage.setItem('lang', value); } catch (e) {}
+}
+
+function readLang() {
+  try { return localStorage.getItem('lang'); } catch (e) { return null; }
+}
+
 function toggleLang() {
   const html = document.documentElement;
   if (html.lang === 'en') {
     html.lang = 'zh-CN';
-    localStorage.setItem('lang', 'zh-CN');
+    storeLang('zh-CN');
   } else {
     html.lang = 'en';
-    localStorage.setItem('lang', 'en');
+    storeLang('en');
   }
 }
 
 // Restore saved language preference
 (function() {
-  const savedLang = localStorage.getItem('lang');
+  const savedLang = readLang();
   if (savedLang) {
     document.documentElement.lang = savedLang;
   }
