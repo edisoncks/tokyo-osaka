@@ -8,11 +8,12 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
 
 ## Update process (follow exactly)
 
-1. **Edit** `itinerary.html`.
-   - Most edits are applied by patching the generator script
-     (`/tmp/gen_b.py`, scratch — may not survive a reboot; if missing,
-     edit `itinerary.html` directly and keep the rules below).
-   - Regenerate, then copy the output over `itinerary.html`.
+1. **Edit** `itinerary.html` directly with small, targeted edits.
+   - No generator script: the file itself is the source to edit.
+     (A scratch generator was used once to produce layout options;
+     it is retired — editing the HTML directly keeps diffs honest.)
+   - Keep edits minimal and unique-anchored; do not reformat the
+     whole file.
 2. **Preserve the invariants**
    - Fully bilingual: every visible string exists as an
      English/中文 pair (`<span data-lang="en">…</span><span data-lang="zh">…</span>`).
