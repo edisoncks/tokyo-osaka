@@ -1,0 +1,52 @@
+# Tokyo–Osaka Itinerary — Agent Instructions
+
+This repo holds the single-file HTML itinerary for the 6-pax, 10-day
+Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
+
+- Live page: https://edisoncks.github.io/tokyo-osaka/itinerary.html
+- Source of truth: `itinerary.html` in this repo (no build step)
+
+## Update process (follow exactly)
+
+1. **Edit** `itinerary.html`.
+   - Most edits are applied by patching the generator script
+     (`/tmp/gen_b.py`, scratch — may not survive a reboot; if missing,
+     edit `itinerary.html` directly and keep the rules below).
+   - Regenerate, then copy the output over `itinerary.html`.
+2. **Preserve the invariants**
+   - Fully bilingual: every visible string exists as an
+     English/中文 pair (`<span data-lang="en">…</span><span data-lang="zh">…</span>`).
+     EN and ZH span counts must balance.
+   - JS-free: no `<script>` tags. Language switching is a checkbox +
+     CSS sibling selectors (`#lang-toggle:checked ~ * …`). The toggle
+     label must be properly closed and contain only its two spans.
+   - Prices must be live-checked numbers (e.g. Booking.com 2-bed twin
+     totals for the actual trip dates), never invented estimates.
+     If a rate cannot be captured, say so in the page instead of
+     printing a guessed figure.
+3. **Verify locally before committing**
+   - EN/ZH span counts balance; no `data-lang` orphans.
+   - No `<script>` in the file.
+   - Spot-check the changed content in the file.
+4. **Commit & push**
+   - Commit only the intended files with a conventional message,
+     e.g. `feat(tokyo-osaka): …` / `fix(tokyo-osaka): …`.
+   - `git push origin main`.
+5. **Verify live**
+   - Poll `https://edisoncks.github.io/tokyo-osaka/itinerary.html`
+     until it serves the new content (Pages rebuild takes ~1 minute;
+     expect several retries).
+   - Confirm the live bytes match the committed file.
+6. **Report in chat**
+   - Share the GitHub Pages link only. Do NOT publish/display an
+     inline artifact card for itinerary updates.
+   - State plainly what was verified live and what was not checked.
+
+## Layout (section order)
+
+1. Trip brief
+2. Day-by-day timeline (transport days fixed, other days placeholders)
+3. Day 6 transfer collapsibles (Shinkansen cost / luggage rules / takkyubin)
+4. Flight options
+5. Hotel options (ranked by recommendation, live twin rates)
+6. Activity pool (unassigned; group votes items into days)
