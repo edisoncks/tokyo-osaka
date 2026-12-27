@@ -60,6 +60,11 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
    - Where styling is in doubt, also read computed styles of the
      changed elements (background, borders, display) — do not trust
      that newly added CSS applied.
+   - For every outbound link added or changed (hotel/flight booking
+     links), open the target and verify it resolves to the intended
+     property/route, dates, room/flight type, and filters. A link
+     that merely loads is not verified — aggregator filters in
+     particular can silently return different flights/properties.
    - If the visual check disagrees with intent, fix and re-verify
      before reporting. Never report an update as done on grep
      evidence alone.
