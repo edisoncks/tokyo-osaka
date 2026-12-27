@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1280px; height:720px; background:#fdfbf7; color:#1a1a1a;
+         font-family:Inter, "Noto Sans SC", "Segoe UI", Arial, sans-serif; }
+  .wrap { padding:92px 80px; }
+  .eyebrow { display:flex; align-items:center; gap:14px; }
+  .bar { width:44px; height:8px; border-radius:4px; background:#b8860b; }
+  .eyebrow span { font-size:22px; font-weight:700; letter-spacing:3px; color:#87650a; }
+  h1 { font-size:104px; font-weight:800; letter-spacing:-2px; line-height:1.05; margin-top:44px; }
+  h1 .gold { color:#b8860b; }
+  .sub { font-size:33px; color:#4a4540; margin-top:32px; }
+  .route { display:flex; gap:14px; margin-top:66px; }
+  .chip { background:#f8f5ef; border:1px solid #e4ddd0; border-radius:999px;
+          padding:16px 30px; font-size:27px; font-weight:600; color:#1a1a1a; }
+  .chip b { color:#1a5276; }
+  .chip .arr { color:#b8860b; font-weight:800; }
+  .foot { display:flex; gap:16px; align-items:center; margin-top:74px;
+          font-size:25px; color:#6b6459; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#b8860b; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow"><div class="bar"></div><span>22&ndash;31 AUG 2027 &middot; 10 DAYS</span></div>
+    <h1>Tokyo <span class="gold">&rarr;</span> Osaka</h1>
+    <div class="sub">A 10-day itinerary for six travellers</div>
+    <div class="route">
+      <div class="chip"><b>KUL</b> <span class="arr">&rarr;</span> Tokyo (5n)</div>
+      <div class="chip"><b>Tokyo</b> <span class="arr">&rarr;</span> Osaka (4n)</div>
+      <div class="chip"><b>Osaka</b> <span class="arr">&rarr;</span> KUL</div>
+    </div>
+    <div class="foot">
+      <span>Flights &amp; hotels shortlisted</span><div class="dot"></div>
+      <span>3 twin rooms</span><div class="dot"></div>
+      <span>Day-by-day plan inside</span>
+    </div>
+  </div>
+</body>
+</html>
