@@ -1,0 +1,11 @@
+<script type="application/json" id="pocket-component">{"name":"Collapsible details","states":["default","open"]}</script>
+<style>
+.col{border-top:1px solid var(--color-border-default);padding:var(--space-2-5) 0;font-family:var(--font-sans)}
+.col summary{cursor:pointer;font-weight:var(--font-weight-bold);font-size:var(--text-md);list-style:none;min-height:44px;display:flex;align-items:center;color:var(--color-text-primary)}
+.col summary::-webkit-details-marker{display:none}
+.col summary::before{content:"▸ ";color:var(--color-accent-gold)}
+.col[open] summary::before{content:"▾ "}
+.col .body{font-size:var(--text-base);color:var(--color-text-soft);line-height:var(--leading-relaxed);margin-top:var(--space-1-5)}
+</style>
+<template data-state="default"><details class="col"><summary>How prices were checked</summary><div class="body">Supporting detail, collapsed by default. Native details/summary — no JavaScript.</div></details></template>
+<template data-state="open"><details class="col" open><summary>How prices were checked</summary><div class="body">Supporting detail, collapsed by default. Native details/summary — no JavaScript.</div></details></template>

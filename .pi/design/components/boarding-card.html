@@ -1,0 +1,16 @@
+<script type="application/json" id="pocket-component">{"name":"Boarding card","states":["default","recommended"]}</script>
+<style>
+.bc{display:flex;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-md);overflow:hidden;font-family:var(--font-sans);color:var(--color-text-primary)}
+.bc.rec{border-color:var(--color-accent-gold-deep)}
+.bc-body{flex:1;padding:var(--space-3-5) var(--space-4);min-width:0}
+.bc-title{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2-5)}
+.bc-name{font-size:var(--text-lg);font-weight:var(--font-weight-bold)}
+.bc-why{font-size:var(--text-base);color:var(--color-text-soft);margin:var(--space-0-5) 0 var(--space-1-5)}
+.bc-stub{flex:0 0 128px;border-left:2px dashed var(--color-border-default);background:var(--color-bg-stub);padding:var(--space-3) var(--space-2-5);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.bc-lab{font-size:var(--text-sm);font-weight:var(--font-weight-bold);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.6px}
+.bc-price{font-size:var(--text-xl);font-weight:var(--font-weight-extrabold);color:var(--color-accent-default);margin:var(--space-0-5) 0}
+.bc-per{font-size:var(--text-sm);color:var(--color-text-muted);line-height:var(--leading-snug)}
+.bc-badge{background:var(--color-accent-gold-deep);color:var(--color-text-on-accent);font-size:var(--text-sm);font-weight:var(--font-weight-bold);border-radius:var(--radius-full);padding:var(--space-0-5) var(--space-3);white-space:nowrap;flex-shrink:0}
+</style>
+<template data-state="default"><div class="bc"><div class="bc-body"><div class="bc-title"><div class="bc-name">#2 · Example Hotel</div></div><div class="bc-why">One-line reason it ranks here.</div></div><div class="bc-stub"><div class="bc-lab">Per pax / night</div><div class="bc-price">RM300</div><div class="bc-per">/pax/night · twin share</div></div></div></template>
+<template data-state="recommended"><div class="bc rec"><div class="bc-body"><div class="bc-title"><div class="bc-name">#1 · Example Hotel</div><span class="bc-badge">★ Top pick</span></div><div class="bc-why">One-line reason it ranks here.</div></div><div class="bc-stub"><div class="bc-lab">Per pax / night</div><div class="bc-price">RM280</div><div class="bc-per">/pax/night · twin share</div></div></div></template>

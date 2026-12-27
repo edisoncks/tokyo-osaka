@@ -1,0 +1,35 @@
+{
+  "color": {
+    "bg": {
+      "page": { "$value": "#171410" },
+      "surface": { "$value": "#211d17" },
+      "stub": { "$value": "#2b261d" },
+      "tint-transfer": { "$value": "#2e2817" },
+      "tint-ok": { "$value": "#1c2b22" },
+      "tint-warn": { "$value": "#2e2412" }
+    },
+    "text": {
+      "primary": { "$value": "#f0ead9" },
+      "soft": { "$value": "#d6cfbd" },
+      "muted": { "$value": "#a89e88" },
+      "faint": { "$value": "#8d8471" }
+    },
+    "border": {
+      "default": { "$value": "#403a2d" },
+      "strong": { "$value": "#554d3d" },
+      "ok": { "$value": "#2f4a3a" },
+      "warn": { "$value": "#5a451c" },
+      "accent": { "$value": "#33475c" }
+    },
+    "accent": {
+      "default": { "$value": "#8ab6d9" },
+      "gold": { "$value": "#d9a441" },
+      "gold-deep": { "$value": "#8f6d10" }
+    },
+    "status": {
+      "ok": { "$value": "#7fc79b" },
+      "warn": { "$value": "#e3b566" },
+      "danger": { "$value": "#ff9d94" }
+    }
+  }
+}

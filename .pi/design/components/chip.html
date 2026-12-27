@@ -1,0 +1,9 @@
+<script type="application/json" id="pocket-component">{"name":"Chip","states":["default","ok","warn"]}</script>
+<style>
+.chip{display:inline-block;border:1px solid var(--color-border-default);background:var(--color-bg-surface);color:var(--color-text-primary);border-radius:var(--radius-full);padding:var(--space-0-5) var(--space-3);font-size:var(--text-sm);font-family:var(--font-sans);margin:0 var(--space-1) var(--space-1) 0}
+.chip.ok{color:var(--color-status-ok);border-color:var(--color-border-ok);background:var(--color-bg-tint-ok);font-weight:var(--font-weight-semibold)}
+.chip.warn{color:var(--color-status-warn);border-color:var(--color-border-warn);background:var(--color-bg-tint-warn);font-weight:var(--font-weight-semibold)}
+</style>
+<template data-state="default"><span class="chip">Neutral fact</span></template>
+<template data-state="ok"><span class="chip ok">Positive · verified</span></template>
+<template data-state="warn"><span class="chip warn">Caution · caveat</span></template>
