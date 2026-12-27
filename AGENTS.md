@@ -21,6 +21,10 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
    - JS-free: no `<script>` tags. Language switching is a checkbox +
      CSS sibling selectors (`#lang-toggle:checked ~ * …`). The toggle
      label must be properly closed and contain only its two spans.
+   - Never use CSS `var(--…)` unless the variable is defined in this
+     stylesheet — it defines none; use literal colour/size values.
+     Undefined variables fail silently (transparent backgrounds,
+     missing borders, inherited text colour).
    - Prices must be live-checked numbers (e.g. Booking.com 2-bed twin
      totals for the actual trip dates), never invented estimates.
      If a rate cannot be captured, say so in the page instead of
