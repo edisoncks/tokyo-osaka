@@ -35,6 +35,9 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
      (2 single beds) available for the exact stay dates. Remove
      hotels with no twin-bed room or no availability for the dates;
      flag joined Hollywood twins honestly.
+   - Rank hotels by twin-room size + station walk + value. The
+     group does not value public baths; hotel breakfast is only a
+     plus where available (convenience-store fallback is fine).
 3. **Verify locally before committing**
    - EN/ZH span counts balance; no `data-lang` orphans.
    - No `<script>` in the file.
