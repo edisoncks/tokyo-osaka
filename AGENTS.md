@@ -33,15 +33,28 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
    - Commit only the intended files with a conventional message,
      e.g. `feat(tokyo-osaka): …` / `fix(tokyo-osaka): …`.
    - `git push origin main`.
-5. **Verify live**
+5. **Verify live — content AND visual (always, every update)**
    - Poll `https://edisoncks.github.io/tokyo-osaka/itinerary.html`
      until it serves the new content (Pages rebuild takes ~1 minute;
-     expect several retries).
+     expect several retries). Use a unique string from the change as
+     the probe — generic strings can false-positive on old content.
    - Confirm the live bytes match the committed file.
+   - Open the live page in the built-in browser, scroll to the
+     changed section, and take a screenshot at mobile width and
+     desktop width. Eyeball it against the intent (and any approved
+     preview): layout, colours, spacing, chips/labels in the right
+     cards, no duplicated or misplaced elements, no overflow.
+   - Where styling is in doubt, also read computed styles of the
+     changed elements (background, borders, display) — do not trust
+     that newly added CSS applied.
+   - If the visual check disagrees with intent, fix and re-verify
+     before reporting. Never report an update as done on grep
+     evidence alone.
 6. **Report in chat**
    - Share the GitHub Pages link only. Do NOT publish/display an
      inline artifact card for itinerary updates.
-   - State plainly what was verified live and what was not checked.
+   - State plainly what was verified live — content checks and the
+     visual screenshot check — and what was not checked.
 
 ## Layout (section order)
 
