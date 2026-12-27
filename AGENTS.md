@@ -66,6 +66,12 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
      or sub-44px tap targets, wrapping labels, misaligned badges).
      Fix small defects proactively; do not wait for the group to
      spot them in screenshots.
+   - Go beyond defect-fixing: exercise design judgment on layout,
+     structure, and components. Choose the presentation that best
+     serves dense information (condensed, scannable, visually
+     appealing); when a materially better presentation exists for a
+     section, build it — with judged mock options when the choice is
+     consequential — instead of waiting for the group to request it.
    - For every outbound link added or changed (hotel/flight booking
      links), open the target and verify it resolves to the intended
      property/route, dates, room/flight type, and filters. A link
