@@ -129,10 +129,11 @@ section.panel[id],.node[id]{scroll-margin-top:72px}
 .dp-intro{font-size:13px;color:#4a4540;line-height:1.55;margin:0 0 4px}
 .dp-citylab{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#87650a;text-transform:uppercase;margin:20px 0 0}
 .daypkg{border:1px solid #e4ddd0;border-radius:16px;background:#fff;overflow:hidden;margin-top:12px}
-.dp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:16px 20px 12px;background:#f8f5ef;border-bottom:1px solid #e4ddd0}
+.dp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:nowrap;padding:16px 20px 12px;background:#f8f5ef;border-bottom:1px solid #e4ddd0}
+.dp-head>div:first-child{min-width:0}
 .dp-name{font-size:16px;font-weight:800}
 .dp-meta{font-size:13px;color:#4a4540;margin-top:4px}
-.dp-when{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#87650a;text-transform:uppercase;text-align:right}
+.dp-when{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#87650a;text-transform:uppercase;text-align:right}
 .dp-bands{display:flex;flex-direction:column}
 .dp-band{padding:12px 20px}
 .dp-band + .dp-band{border-top:1px dashed #d4cec4}
