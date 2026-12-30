@@ -90,7 +90,8 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
 
 1. Trip brief
 2. Day-by-day timeline (transport days fixed, other days placeholders)
-3. Day 6 transfer collapsibles (Shinkansen cost / luggage rules / takkyubin)
-4. Flight options
-5. Hotel options (ranked by recommendation, live twin rates)
-6. Activity pool (unassigned; group votes items into days)
+3. Day 6 transfer (ticket strip: Shinkansen / flight / bus costs, booking windows, luggage rules, takkyubin)
+4. Flight options (per-pax fares, collapsed "how fares were checked" note)
+5. Hotel options (ranked by recommendation, live twin rates, collapsed ranking basis)
+6. Day packages (plug & play day plans built from activity-pool items, slotted into the empty timeline days)
+7. Activity pool (unassigned; group votes items into days)
