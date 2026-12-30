@@ -34,7 +34,9 @@ Tokyo → Osaka trip (22–31 Aug 2027). It is published via GitHub Pages.
    - If a live price check hits a bot-verification page (Cloudflare
      or similar), ping the person to complete the verification in
      the shared browser, then continue the check. Do not drop the
-     figure silently and do not try to bypass the check.
+     figure silently and do not try to bypass the check. If the
+     verification loops, ask the person to check the fare in their
+     own browser and send the result.
    - Every hotel listed must have a verifiable twin-bed room
      (2 single beds) available for the exact stay dates. Remove
      hotels with no twin-bed room or no availability for the dates;
